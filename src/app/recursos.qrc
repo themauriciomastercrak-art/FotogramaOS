@@ -1,0 +1,6 @@
+<RCC><qresource prefix="/">
+  <file alias="icono.png">fotograma.png</file>
+  <file alias="icono-32.png">fotograma-32.png</file>
+  <file alias="flecha.png">flecha.png</file>
+  <file alias="marca.png">marca.png</file>
+</qresource></RCC>

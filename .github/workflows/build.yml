@@ -1,0 +1,32 @@
+name: build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build qt6-base-dev libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libswresample-dev
+      - run: cmake -S . -B build -G Ninja -DFG_SANITIZE=ON && cmake --build build && ctest --test-dir build --output-on-failure
+  # Aún sin probar: se lanza a mano desde la pestaña Actions.
+  windows:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+      - uses: jurplel/install-qt-action@v4
+        with: { version: '6.8.*', arch: win64_msvc2022_64 }
+      - name: FFmpeg (LGPL, shared)
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-lgpl-shared.zip -OutFile ff.zip
+          Expand-Archive ff.zip ff; "FF=$((Get-ChildItem ff)[0].FullName)" >> $env:GITHUB_ENV
+      - shell: pwsh
+        run: .\scripts\build-windows.ps1 -Qt $env:QT_ROOT_DIR -FFmpeg $env:FF -SkipTests
+      - uses: actions/upload-artifact@v4
+        with: { name: Fotograma-win64, path: dist }

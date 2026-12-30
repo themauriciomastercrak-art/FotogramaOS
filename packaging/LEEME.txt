@@ -1,0 +1,24 @@
+FOTOGRAMA 0.3.0 (Windows 10/11, 64 bits)
+
+Con el instalador: ábrelo y sigue los pasos. No pide permisos de administrador.
+Sin instalar: descomprime la carpeta entera y abre Fotograma.exe.
+El programa no lleva firma digital: Windows puede avisar la primera vez.
+
+Subtítulos automáticos y voces
+  La primera vez que los uses, el programa pregunta y descarga el modelo (de 67 a 490 MB) desde GitHub.
+  Después funciona sin internet. El audio y los videos no salen de tu equipo.
+  Grabaciones y lecturas: Documentos\Fotograma\Grabaciones.
+
+fotograma-cli.exe es el motor sin interfaz (ejecútalo sin argumentos para ver la ayuda).
+
+Licencias (carpeta LICENCIAS)
+  Este paquete se distribuye bajo GPL v3. Incluye:
+  FFmpeg 6.1.1 con x264 (GPL v2 o posterior) y Qt 6.4.2 (LGPL v3). Sus fuentes son los paquetes ffmpeg, x264 y
+  qt6-base de Ubuntu 24.04; scripts/mingw-deps.sh, en el código de Fotograma, las descarga y las compila igual.
+  sherpa-onnx 1.13.8 (Apache 2.0, con espeak-ng, GPL v3) y ONNX Runtime (MIT).
+  Robust Video Matting (GPL v3), para separar a las personas del fondo.
+  Fluent Emoji de Microsoft (MIT), para los stickers. Los sonidos y las flechas son propios.
+Modelos que se descargan aparte
+  Parakeet TDT 0.6B v3 y FastConformer, de NVIDIA (CC BY 4.0).
+  Voces Piper: Daniela, Río de la Plata (datos de OpenSLR 61, CC BY-SA 4.0); México (Apache 2.0); España y Brasil
+  (CC0); inglés (LJ Speech, dominio público).

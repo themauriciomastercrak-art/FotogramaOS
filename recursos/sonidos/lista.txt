@@ -1,0 +1,20 @@
+barrido|Barrido
+barrido_corto|Barrido corto
+barrido_grave|Barrido grave
+pop|Pop
+burbuja|Burbuja
+clic|Clic
+campanita|Campanita
+exito|Éxito
+error|Error
+notificacion|Notificación
+golpe|Golpe
+impacto|Impacto de cine
+tension|Subida de tensión
+camara|Foto
+tecla|Tecla
+tictac|Tictac
+caja|Caja registradora
+magia|Magia
+redoble|Redoble
+bocina|Bocina

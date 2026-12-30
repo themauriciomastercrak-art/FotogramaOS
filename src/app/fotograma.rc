@@ -1,0 +1,28 @@
+#include <winver.h>
+// Qt usa el recurso IDI_ICON1 para la ventana y la barra de tareas; el Explorador, el primero que haya.
+IDI_ICON1 ICON "fotograma.ico"
+#ifdef FG_OWN_MANIFEST
+1 24 "fotograma.manifest"
+#endif
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 0,3,0,0
+PRODUCTVERSION 0,3,0,0
+FILEOS 0x40004L
+FILETYPE 0x1L
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904b0"
+    BEGIN
+      VALUE "FileDescription", "Fotograma - editor de video"
+      VALUE "FileVersion", "0.3.0"
+      VALUE "ProductName", "Fotograma"
+      VALUE "ProductVersion", "0.3.0"
+      VALUE "OriginalFilename", "Fotograma.exe"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END
